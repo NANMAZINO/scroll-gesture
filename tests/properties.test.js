@@ -566,3 +566,55 @@ test("PROP-16: non-passive wheel listener is attached if and only if Ctrl+wheel 
     assert.equal(env.listenerCount("win", "wheel"), expected);
   }
 });
+
+test("PROP-17: all supported languages maintain complete i18n schema parity and safe fallback", () => {
+  const { I18N, SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE, isValidLanguage, getStrings, normalizeSettings } = settingsApi;
+  assert.deepEqual(SUPPORTED_LANGUAGES, ["en", "ko", "ja", "zh-CN", "es", "de"]);
+
+  const base = I18N[DEFAULT_LANGUAGE];
+  const baseKeys = Object.keys(base).sort();
+  const baseGroupKeys = Object.keys(base.actionGroups).sort();
+  const baseActionKeys = Object.keys(base.actions).sort();
+  const baseSlotKeys = Object.keys(base.slotNames).sort();
+
+  for (const lang of SUPPORTED_LANGUAGES) {
+    assert.equal(isValidLanguage(lang), true, `expected valid language: ${lang}`);
+    assert.equal(normalizeSettings({ language: lang }).language, lang);
+    const dict = getStrings(lang);
+    assert.equal(dict, I18N[lang]);
+    assert.deepEqual(Object.keys(dict).sort(), baseKeys, `top-level keys mismatch for ${lang}`);
+    assert.deepEqual(Object.keys(dict.actionGroups).sort(), baseGroupKeys, `actionGroups mismatch for ${lang}`);
+    assert.deepEqual(Object.keys(dict.actions).sort(), baseActionKeys, `actions mismatch for ${lang}`);
+    assert.deepEqual(Object.keys(dict.slotNames).sort(), baseSlotKeys, `slotNames mismatch for ${lang}`);
+
+    for (const k of baseKeys) {
+      if (typeof base[k] === "string") {
+        assert.equal(typeof dict[k], "string", `${lang}.${k} must be string`);
+        assert.ok(dict[k].trim().length > 0, `${lang}.${k} must be non-empty`);
+      } else if (typeof base[k] === "function") {
+        assert.equal(typeof dict[k], "function", `${lang}.${k} must be function`);
+        const rendered = dict[k]("example.com");
+        assert.equal(typeof rendered, "string");
+        assert.ok(rendered.includes("example.com"), `${lang}.${k} must interpolate argument`);
+      }
+    }
+    for (const mapName of ["actionGroups", "actions", "slotNames"]) {
+      for (const [k, v] of Object.entries(dict[mapName])) {
+        assert.equal(typeof v, "string", `${lang}.${mapName}.${k} must be string`);
+        assert.ok(v.trim().length > 0, `${lang}.${mapName}.${k} must be non-empty`);
+      }
+    }
+  }
+
+  for (const bad of ["", "fr", "zh", "__proto__", "toString", "constructor", null, undefined, 42]) {
+    assert.equal(isValidLanguage(bad), false);
+    assert.equal(getStrings(bad), I18N[DEFAULT_LANGUAGE]);
+    assert.equal(normalizeSettings({ language: bad }).language, DEFAULT_LANGUAGE);
+  }
+
+  const popupHtml = fs.readFileSync(path.join(ROOT, "popup.html"), "utf8");
+  const selectMatch = popupHtml.match(/<select[^>]*id="language"[^>]*>([\s\S]*?)<\/select>/);
+  assert.ok(selectMatch, "language select not found in popup.html");
+  const optionValues = [...selectMatch[1].matchAll(/<option\s+value="([^"]+)">/g)].map((m) => m[1]);
+  assert.deepEqual(optionValues, SUPPORTED_LANGUAGES);
+});

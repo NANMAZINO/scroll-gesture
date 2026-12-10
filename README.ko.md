@@ -9,7 +9,7 @@
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-1557b0?style=flat-square)
 ![Version](https://img.shields.io/badge/Version-1.1.0-2d6a4f?style=flat-square)
 ![Permissions](https://img.shields.io/badge/Permissions-storage%20only-495057?style=flat-square)
-![Languages](https://img.shields.io/badge/UI-EN%20%7C%20KO-6c757d?style=flat-square)
+![Languages](https://img.shields.io/badge/UI-EN%20%7C%20KO%20%7C%20JA%20%7C%20ZH%20%7C%20ES%20%7C%20DE-6c757d?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-0f766e?style=flat-square)
 
 [English](README.md) | **한국어**
@@ -84,7 +84,7 @@
 | 설정 | 설명 |
 | --- | --- |
 | **전역 사용 스위치** | 헤더 오른쪽 스위치로 확장 기능을 일시 중지하거나 다시 켭니다 |
-| **언어** | 팝업 UI와 화면 오버레이 언어를 영어(기본값)와 한국어 중 선택합니다 |
+| **언어** | 팝업 UI와 화면 오버레이 언어를 영어(기본값), 한국어, 일본어, 중국어(간체), 스페인어, 독일어 중 선택합니다 |
 | **이 사이트에서는 사용하지 않기** | 현재 사이트(도메인 기준)에서만 기능을 끄며 제외 목록에서 개별 해제할 수 있습니다 |
 | **최소 이동 거리** | 제스처 인식 기준 거리를 `10~100px` 범위에서 `5px` 단위로 설정합니다 (기본 `30px`) |
 | **스크롤 대상** | 페이지 전체 또는 커서 아래 가장 가까운 내부 스크롤 영역(Shadow DOM 포함)을 선택합니다 |

@@ -94,6 +94,8 @@ function createPopupEnvironment({
     controls["show-badge"],
   ];
   const document = {
+    documentElement: { lang: "en" },
+    title: "",
     createElement(tagName) {
       return createControl(tagName);
     },
@@ -145,6 +147,7 @@ function createPopupEnvironment({
 
   return {
     controls,
+    document,
     resolveGet(values = storedValues, error = null) {
       runtime.lastError = error;
       pendingGet.callback({ ...pendingGet.defaults, ...values });
@@ -413,4 +416,24 @@ test("popup skips redundant gesture option rebuilds when language is unchanged",
   environment.controls["settings-form"].dispatch("change", { target: environment.controls.language });
   await flushPopup();
   assert.equal(rebuilds, 1);
+});
+
+test("popup applies and saves newly added languages (ja, zh-CN, es, de)", async () => {
+  const environment = createPopupEnvironment({ storedValues: { language: "en" } });
+  await flushPopup();
+
+  for (const [lang, expectedTitle] of [
+    ["ja", "Scroll Gesture 設定"],
+    ["zh-CN", "Scroll Gesture 设置"],
+    ["es", "Configuración de Scroll Gesture"],
+    ["de", "Scroll Gesture Einstellungen"],
+  ]) {
+    environment.controls.language.value = lang;
+    environment.controls["settings-form"].dispatch("change", { target: environment.controls.language });
+    await flushPopup();
+
+    assert.equal(environment.document.documentElement.lang, lang);
+    assert.equal(environment.document.title, expectedTitle);
+    assert.equal(environment.writes.at(-1).language, lang);
+  }
 });

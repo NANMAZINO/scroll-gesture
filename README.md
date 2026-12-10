@@ -9,7 +9,7 @@
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-1557b0?style=flat-square)
 ![Version](https://img.shields.io/badge/Version-1.1.0-2d6a4f?style=flat-square)
 ![Permissions](https://img.shields.io/badge/Permissions-storage%20only-495057?style=flat-square)
-![Languages](https://img.shields.io/badge/UI-EN%20%7C%20KO-6c757d?style=flat-square)
+![Languages](https://img.shields.io/badge/UI-EN%20%7C%20KO%20%7C%20JA%20%7C%20ZH%20%7C%20ES%20%7C%20DE-6c757d?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-0f766e?style=flat-square)
 
 **English** | [한국어](README.ko.md)
@@ -84,7 +84,7 @@ Configure behavior from the **General** tab in the popup:
 | Setting | Description |
 | --- | --- |
 | **Master toggle** | Pause or resume the extension globally from the header switch |
-| **Language** | Switch popup UI and on-page overlay labels between English (default) and Korean |
+| **Language** | Switch popup UI and on-page overlay labels between English (default), Korean, Japanese, Simplified Chinese, Spanish, and German |
 | **Disable on this site** | Exclude the current domain locally and remove excluded sites individually |
 | **Minimum drag distance** | Adjust gesture recognition threshold from `10` to `100px` in `5px` steps (default `30px`) |
 | **Scroll target** | Scroll the entire page or the nearest scrollable container under the cursor (including Shadow DOM) |
