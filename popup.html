@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Scroll Gesture Settings</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup" aria-labelledby="title">
+      <form id="settings-form" novalidate>
+        <header class="popup-header">
+          <div class="brand">
+            <img class="brand-icon" src="icons/icon-32.png" width="24" height="24" alt="">
+            <h1 id="title" data-i18n="appTitle">Scroll Gesture</h1>
+          </div>
+          <label class="master-toggle" for="enabled">
+            <span class="visually-hidden" data-i18n="masterToggleLabel">Enable Scroll Gesture</span>
+            <input id="enabled" name="enabled" type="checkbox" role="switch" class="switch-input switch-input--master">
+          </label>
+        </header>
+
+        <div class="tab-bar" role="tablist" aria-label="Settings sections" data-i18n-aria="tabListLabel">
+          <button
+            type="button"
+            id="tab-general"
+            class="tab-button"
+            role="tab"
+            tabindex="0"
+            aria-selected="true"
+            data-i18n="tabGeneral"
+          >General</button>
+          <button
+            type="button"
+            id="tab-gestures"
+            class="tab-button"
+            role="tab"
+            tabindex="-1"
+            aria-selected="false"
+            data-i18n="tabGestures"
+          >Gestures</button>
+        </div>
+
+        <div class="settings-body">
+          <div id="panel-general" class="tab-panel" role="tabpanel" aria-labelledby="tab-general">
+            <fieldset class="section-group">
+              <legend class="section-legend" data-i18n="sectionCurrentSite">Current site</legend>
+              <div class="section-surface">
+                <div class="row-block">
+                  <label class="toggle-row" for="site-excluded">
+                    <span class="row-title" data-i18n="siteExcluded">Disable on this site</span>
+                    <input
+                      id="site-excluded"
+                      name="siteExcluded"
+                      type="checkbox"
+                      role="switch"
+                      class="switch-input"
+                      disabled
+                      aria-describedby="site-help"
+                    >
+                  </label>
+                  <p id="site-help" class="row-hint" data-i18n="siteChecking">Checking current site...</p>
+                </div>
+                <div id="excluded-sites-section" class="excluded-sites" hidden>
+                  <p class="excluded-sites-title" data-i18n="excludedSitesTitle">Excluded sites</p>
+                  <ul
+                    id="excluded-sites-list"
+                    class="excluded-sites-list"
+                    aria-label="Excluded sites list"
+                    data-i18n-aria="excludedSitesAria"
+                  ></ul>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="section-group">
+              <legend class="section-legend" data-i18n="sectionBehavior">Behavior</legend>
+              <div class="section-surface">
+                <div class="field-row field-row--inline">
+                  <label class="row-title" for="language" data-i18n="languageLabel">Language</label>
+                  <select id="language" name="language" class="language-select">
+                    <option value="en">English</option>
+                    <option value="ko">한국어</option>
+                  </select>
+                </div>
+
+                <div class="field-row field-row--inline">
+                  <div class="field-copy">
+                    <label class="row-title" for="min-distance" data-i18n="minDistanceLabel">Minimum drag distance</label>
+                    <p id="distance-help" class="row-hint" data-i18n="minDistanceHint">10–100px (5px steps)</p>
+                  </div>
+                  <div class="distance-input">
+                    <input
+                      id="min-distance"
+                      name="minDistance"
+                      type="number"
+                      inputmode="numeric"
+                      min="10"
+                      max="100"
+                      step="5"
+                      required
+                      aria-describedby="distance-help"
+                    >
+                    <span class="unit" aria-hidden="true">px</span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="row-title" for="scroll-mode" data-i18n="scrollTargetLabel">Scroll target</label>
+                  <select id="scroll-mode" name="scrollMode" aria-describedby="scroll-mode-help">
+                    <option value="page" data-i18n="scrollModePage">Entire page</option>
+                    <option value="nearest" data-i18n="scrollModeNearest">Nearest scrollable container</option>
+                  </select>
+                  <p id="scroll-mode-help" class="row-hint" data-i18n="scrollModeHint">Falls back to the entire page if no inner container is found.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="section-group">
+              <legend class="section-legend" data-i18n="sectionZoom">Zoom</legend>
+              <div class="section-surface">
+                <div class="row-block">
+                  <label class="toggle-row" for="ctrl-wheel-zoom">
+                    <span class="row-title" data-i18n="ctrlWheelZoom">Ctrl + wheel zoom</span>
+                    <input
+                      id="ctrl-wheel-zoom"
+                      name="ctrlWheelZoom"
+                      type="checkbox"
+                      role="switch"
+                      class="switch-input"
+                      aria-describedby="zoom-help"
+                    >
+                  </label>
+                  <p id="zoom-help" class="row-hint" data-i18n="zoomHint">Zooms the view without breaking layout. Use Ctrl+middle-click or Ctrl+0 to reset.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="section-group">
+              <legend class="section-legend" data-i18n="sectionVisuals">Gesture visuals</legend>
+              <div class="section-surface">
+                <label class="toggle-row toggle-row--padded" for="show-trail">
+                  <span class="row-title" data-i18n="showTrail">Show drag trail</span>
+                  <input id="show-trail" name="showTrail" type="checkbox" role="switch" class="switch-input">
+                </label>
+                <label class="toggle-row toggle-row--padded" for="show-badge">
+                  <span class="row-title" data-i18n="showBadge">Show action and cancel badge</span>
+                  <input id="show-badge" name="showBadge" type="checkbox" role="switch" class="switch-input">
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div id="panel-gestures" class="tab-panel" role="tabpanel" aria-labelledby="tab-gestures" hidden>
+            <div class="gesture-toolbar">
+              <p class="gesture-intro" data-i18n="gestureIntro">Assign an action to each right-click drag pattern.</p>
+              <button type="button" id="reset-gestures" class="ghost-button" data-i18n="resetGestures">Reset defaults</button>
+            </div>
+
+            <fieldset class="section-group">
+              <legend class="section-legend" data-i18n="sectionBasicGestures">4 basic directions</legend>
+              <div id="gesture-list-basic" class="section-surface gesture-list"></div>
+            </fieldset>
+
+            <fieldset class="section-group">
+              <legend class="section-legend" data-i18n="sectionTurnGestures">Turn gestures</legend>
+              <div id="gesture-list-turn" class="section-surface gesture-list"></div>
+            </fieldset>
+          </div>
+        </div>
+
+        <footer class="popup-footer">
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </footer>
+      </form>
+    </main>
+
+    <script src="settings.js" defer></script>
+    <script src="popup.js" defer></script>
+  </body>
+</html>
