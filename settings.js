@@ -7,7 +7,8 @@
 })(typeof globalThis === "object" ? globalThis : this, function () {
   const MIN_THRESHOLD = 10, MAX_THRESHOLD = 100, THRESHOLD_STEP = 5, DEFAULT_THRESHOLD = 30;
   const DEFAULT_SCROLL_MODE = "page";
-  const DEFAULT_LANGUAGE = "en";
+  const FALLBACK_LANGUAGE = "en";
+  const DEFAULT_LANGUAGE = "auto";
 
   const DIRECTION_ARROWS = Object.freeze({ U: "↑", D: "↓", L: "←", R: "→" });
 
@@ -57,6 +58,7 @@
       removedExcluded: (host) => `Removed ${host} from excluded sites.`,
       sectionBehavior: "Behavior",
       languageLabel: "Language",
+      languageAuto: "Auto (browser)",
       minDistanceLabel: "Minimum drag distance",
       minDistanceHint: "10–100px (5px steps)",
       scrollTargetLabel: "Scroll target",
@@ -122,6 +124,7 @@
       removedExcluded: (host) => `${host} 제외를 해제했습니다.`,
       sectionBehavior: "동작",
       languageLabel: "언어",
+      languageAuto: "자동 (브라우저)",
       minDistanceLabel: "최소 이동 거리",
       minDistanceHint: "10~100px (5px 단위)",
       scrollTargetLabel: "스크롤 대상",
@@ -187,6 +190,7 @@
       removedExcluded: (host) => `${host} の除外を解除しました。`,
       sectionBehavior: "動作",
       languageLabel: "言語",
+      languageAuto: "自動（ブラウザ）",
       minDistanceLabel: "最小ドラッグ距離",
       minDistanceHint: "10〜100px（5px単位）",
       scrollTargetLabel: "スクロール対象",
@@ -252,6 +256,7 @@
       removedExcluded: (host) => `已将 ${host} 移出排除列表。`,
       sectionBehavior: "行为",
       languageLabel: "语言",
+      languageAuto: "自动（浏览器）",
       minDistanceLabel: "最小拖动距离",
       minDistanceHint: "10–100px（步长 5px）",
       scrollTargetLabel: "滚动目标",
@@ -317,6 +322,7 @@
       removedExcluded: (host) => `Se quitó ${host} de sitios excluidos.`,
       sectionBehavior: "Comportamiento",
       languageLabel: "Idioma",
+      languageAuto: "Automático (navegador)",
       minDistanceLabel: "Distancia mínima",
       minDistanceHint: "10–100px (pasos de 5px)",
       scrollTargetLabel: "Objetivo de desplazamiento",
@@ -382,6 +388,7 @@
       removedExcluded: (host) => `${host} wurde aus den Ausnahmen entfernt.`,
       sectionBehavior: "Verhalten",
       languageLabel: "Sprache",
+      languageAuto: "Automatisch (Browser)",
       minDistanceLabel: "Mindest-Ziehabstand",
       minDistanceHint: "10–100px (5px-Schritte)",
       scrollTargetLabel: "Scroll-Ziel",
@@ -468,8 +475,44 @@
   const isValidScrollMode = (v) => v === "page" || v === "nearest";
   const isValidAction = (v) => typeof v === "string" && VALID_ACTION_SET.has(v);
   const SUPPORTED_LANGUAGES = Object.freeze(Object.keys(I18N));
-  const isValidLanguage = (v) => typeof v === "string" && Object.prototype.hasOwnProperty.call(I18N, v);
-  const getStrings = (lang) => (isValidLanguage(lang) ? I18N[lang] : I18N[DEFAULT_LANGUAGE]);
+  const isSpecificLanguage = (v) => typeof v === "string" && Object.prototype.hasOwnProperty.call(I18N, v);
+  const isValidLanguage = (v) => v === "auto" || isSpecificLanguage(v);
+
+  function matchLocaleTag(tag) {
+    if (typeof tag !== "string") return null;
+    const norm = tag.trim().toLowerCase().replace(/_/g, "-");
+    if (!norm) return null;
+    if (norm === "zh" || norm === "zh-cn" || norm === "zh-sg" || norm.startsWith("zh-hans")) return "zh-CN";
+    const primary = norm.split("-")[0];
+    if (primary === "ko" || primary === "ja" || primary === "es" || primary === "de" || primary === "en") {
+      return primary;
+    }
+    return null;
+  }
+
+  function detectBrowserLanguage(candidates) {
+    let list = candidates;
+    if (!Array.isArray(list)) {
+      list = [];
+      if (typeof chrome !== "undefined" && chrome && chrome.i18n && typeof chrome.i18n.getUILanguage === "function") {
+        try { list.push(chrome.i18n.getUILanguage()); } catch (_e) { /* ignore */ }
+      }
+      if (typeof navigator !== "undefined" && navigator) {
+        if (Array.isArray(navigator.languages)) list.push(...navigator.languages);
+        if (typeof navigator.language === "string") list.push(navigator.language);
+      }
+    }
+    for (let i = 0; i < list.length; i += 1) {
+      const matched = matchLocaleTag(list[i]);
+      if (matched) return matched;
+    }
+    return FALLBACK_LANGUAGE;
+  }
+
+  const resolveLanguage = (lang, browserLanguages) =>
+    isSpecificLanguage(lang) ? lang : detectBrowserLanguage(browserLanguages);
+
+  const getStrings = (lang, browserLanguages) => I18N[resolveLanguage(lang, browserLanguages)];
 
   function formatPattern(pattern) {
     if (typeof pattern !== "string" || !pattern) return "";
@@ -546,11 +589,11 @@
 
   return Object.freeze({
     DEFAULT_GESTURES, DEFAULT_LANGUAGE, DEFAULT_SCROLL_MODE, DEFAULT_SETTINGS, DEFAULT_THRESHOLD,
-    GESTURE_ACTIONS, GESTURE_SLOTS, I18N, MAX_THRESHOLD, MIN_THRESHOLD, STORAGE_KEYS,
-    SUPPORTED_LANGUAGES, THRESHOLD_STEP,
+    FALLBACK_LANGUAGE, GESTURE_ACTIONS, GESTURE_SLOTS, I18N, MAX_THRESHOLD, MIN_THRESHOLD,
+    STORAGE_KEYS, SUPPORTED_LANGUAGES, THRESHOLD_STEP,
     createDefaultSettings: () => normalizeSettings(DEFAULT_SETTINGS),
-    formatPattern, getStrings, isActionMessage, isScrollMessage, isValidAction, isValidLanguage,
-    isValidScrollMode, isValidThreshold, isZoomMessage, normalizeExcludedHostnames, normalizeGestures,
-    normalizeHostname, normalizeSettings,
+    detectBrowserLanguage, formatPattern, getStrings, isActionMessage, isScrollMessage, isValidAction,
+    isValidLanguage, isValidScrollMode, isValidThreshold, isZoomMessage, normalizeExcludedHostnames,
+    normalizeGestures, normalizeHostname, normalizeSettings, resolveLanguage,
   });
 });

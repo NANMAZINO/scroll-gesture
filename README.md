@@ -12,7 +12,7 @@
 ![Languages](https://img.shields.io/badge/UI-EN%20%7C%20KO%20%7C%20JA%20%7C%20ZH%20%7C%20ES%20%7C%20DE-6c757d?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-0f766e?style=flat-square)
 
-**English** | [한국어](README.ko.md)
+**English** | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Deutsch](README.de.md)
 
 </div>
 
@@ -27,13 +27,13 @@
 
 ## Installation
 
-1. Clone or download this repository:
+1. Download `scroll-gesture.zip` from the [latest Release](https://github.com/NANMAZINO/scroll-gesture/releases/latest) and extract it (contains only the extension runtime files), or clone this repository:
    ```bash
    git clone https://github.com/NANMAZINO/scroll-gesture.git
    ```
 2. Open `chrome://extensions` in Chrome, Edge, Brave, or another Chromium browser.
 3. Enable **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the `scroll-gesture` folder.
+4. Click **Load unpacked** and select the extracted folder (or the cloned `scroll-gesture` folder).
 
 ## Default Gestures
 
@@ -84,7 +84,7 @@ Configure behavior from the **General** tab in the popup:
 | Setting | Description |
 | --- | --- |
 | **Master toggle** | Pause or resume the extension globally from the header switch |
-| **Language** | Switch popup UI and on-page overlay labels between English (default), Korean, Japanese, Simplified Chinese, Spanish, and German |
+| **Language** | Auto-detects the browser language by default (falls back to English), or choose manually from English, Korean, Japanese, Simplified Chinese, Spanish, and German |
 | **Disable on this site** | Exclude the current domain locally and remove excluded sites individually |
 | **Minimum drag distance** | Adjust gesture recognition threshold from `10` to `100px` in `5px` steps (default `30px`) |
 | **Scroll target** | Scroll the entire page or the nearest scrollable container under the cursor (including Shadow DOM) |

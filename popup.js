@@ -2,9 +2,9 @@
   "use strict";
 
   const {
-    DEFAULT_GESTURES, DEFAULT_LANGUAGE, DEFAULT_SETTINGS, GESTURE_ACTIONS, GESTURE_SLOTS,
-    STORAGE_KEYS, createDefaultSettings, getStrings, isValidLanguage, isValidThreshold,
-    normalizeHostname, normalizeSettings,
+    DEFAULT_GESTURES, DEFAULT_SETTINGS, FALLBACK_LANGUAGE, GESTURE_ACTIONS, GESTURE_SLOTS,
+    STORAGE_KEYS, createDefaultSettings, getStrings, isValidThreshold,
+    normalizeHostname, normalizeSettings, resolveLanguage,
   } = globalThis.ScrollGestureSettings;
 
   const $ = (id) => document.getElementById(id);
@@ -24,7 +24,7 @@
   const gestureSelects = new Map();
   let settings = createDefaultSettings(), currentSite = null, settingsLoaded = false;
   let isSaving = false, pendingSave = null;
-  let activeLang = DEFAULT_LANGUAGE, renderedLang = DEFAULT_LANGUAGE;
+  let activeLang = FALLBACK_LANGUAGE, renderedLang = FALLBACK_LANGUAGE;
 
   const t = () => getStrings(activeLang);
 
@@ -143,7 +143,7 @@
   }
 
   function applyLanguage(lang, syncDynamic = true) {
-    activeLang = isValidLanguage(lang) ? lang : DEFAULT_LANGUAGE;
+    activeLang = resolveLanguage(lang);
     if (activeLang !== renderedLang) {
       renderedLang = activeLang;
       const str = t();

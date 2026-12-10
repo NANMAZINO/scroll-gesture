@@ -58,6 +58,7 @@ function createPopupEnvironment({
   siteAvailable = true,
   delayed = false,
   delayedSet = false,
+  browserLanguages = null,
 } = {}) {
   const ids = [
     "settings-form",
@@ -140,6 +141,9 @@ function createPopupEnvironment({
     },
   };
   const context = { chrome, console, document, globalThis: null, Promise };
+  if (Array.isArray(browserLanguages)) {
+    context.navigator = { languages: browserLanguages, language: browserLanguages[0] || "" };
+  }
   context.globalThis = context;
   vm.createContext(context);
   vm.runInContext(SETTINGS_SOURCE, context, { filename: "settings.js" });
@@ -228,7 +232,7 @@ test("popup auto-saves the exact current hostname exclusion with other settings"
     showTrail: false,
     showBadge: true,
     ctrlWheelZoom: false,
-    language: "en",
+    language: "auto",
     gestures: {
       U: "scroll-top",
       D: "scroll-bottom",
@@ -436,4 +440,13 @@ test("popup applies and saves newly added languages (ja, zh-CN, es, de)", async 
     assert.equal(environment.document.title, expectedTitle);
     assert.equal(environment.writes.at(-1).language, lang);
   }
+});
+
+test("popup auto-detects browser language when language setting is auto", async () => {
+  const environment = createPopupEnvironment({ browserLanguages: ["ja-JP", "en-US"] });
+  await flushPopup();
+
+  assert.equal(environment.controls.language.value, "auto");
+  assert.equal(environment.document.documentElement.lang, "ja");
+  assert.equal(environment.document.title, "Scroll Gesture 設定");
 });

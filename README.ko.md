@@ -12,7 +12,7 @@
 ![Languages](https://img.shields.io/badge/UI-EN%20%7C%20KO%20%7C%20JA%20%7C%20ZH%20%7C%20ES%20%7C%20DE-6c757d?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-0f766e?style=flat-square)
 
-[English](README.md) | **한국어**
+[English](README.md) | **한국어** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Deutsch](README.de.md)
 
 </div>
 
@@ -27,13 +27,13 @@
 
 ## 설치 방법
 
-1. 저장소를 내려받습니다.
+1. [최신 릴리즈](https://github.com/NANMAZINO/scroll-gesture/releases/latest)에서 확장 실행에 필요한 파일만 담은 `scroll-gesture.zip`을 내려받아 압축을 풀거나, 저장소를 클론합니다.
    ```bash
    git clone https://github.com/NANMAZINO/scroll-gesture.git
    ```
 2. Chrome, Edge, Brave 등 Chromium 브라우저에서 `chrome://extensions` 페이지를 엽니다.
 3. 오른쪽 위의 **개발자 모드**를 켭니다.
-4. **압축해제된 확장 프로그램 로드**를 누르고 `scroll-gesture` 폴더를 선택합니다.
+4. **압축해제된 확장 프로그램 로드**를 누르고 압축을 푼 폴더(또는 클론한 `scroll-gesture` 폴더)를 선택합니다.
 
 ## 기본 제스처
 
@@ -84,7 +84,7 @@
 | 설정 | 설명 |
 | --- | --- |
 | **전역 사용 스위치** | 헤더 오른쪽 스위치로 확장 기능을 일시 중지하거나 다시 켭니다 |
-| **언어** | 팝업 UI와 화면 오버레이 언어를 영어(기본값), 한국어, 일본어, 중국어(간체), 스페인어, 독일어 중 선택합니다 |
+| **언어** | 기본값은 브라우저 언어 자동 감지(미지원 시 영어)이며 영어, 한국어, 일본어, 중국어(간체), 스페인어, 독일어 중 직접 선택할 수 있습니다 |
 | **이 사이트에서는 사용하지 않기** | 현재 사이트(도메인 기준)에서만 기능을 끄며 제외 목록에서 개별 해제할 수 있습니다 |
 | **최소 이동 거리** | 제스처 인식 기준 거리를 `10~100px` 범위에서 `5px` 단위로 설정합니다 (기본 `30px`) |
 | **스크롤 대상** | 페이지 전체 또는 커서 아래 가장 가까운 내부 스크롤 영역(Shadow DOM 포함)을 선택합니다 |

@@ -568,10 +568,17 @@ test("PROP-16: non-passive wheel listener is attached if and only if Ctrl+wheel 
 });
 
 test("PROP-17: all supported languages maintain complete i18n schema parity and safe fallback", () => {
-  const { I18N, SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE, isValidLanguage, getStrings, normalizeSettings } = settingsApi;
+  const {
+    I18N, SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE, FALLBACK_LANGUAGE,
+    isValidLanguage, getStrings, normalizeSettings, detectBrowserLanguage, resolveLanguage,
+  } = settingsApi;
+  assert.equal(DEFAULT_LANGUAGE, "auto");
+  assert.equal(FALLBACK_LANGUAGE, "en");
   assert.deepEqual(SUPPORTED_LANGUAGES, ["en", "ko", "ja", "zh-CN", "es", "de"]);
+  assert.equal(isValidLanguage("auto"), true);
+  assert.equal(normalizeSettings({ language: "auto" }).language, "auto");
 
-  const base = I18N[DEFAULT_LANGUAGE];
+  const base = I18N[FALLBACK_LANGUAGE];
   const baseKeys = Object.keys(base).sort();
   const baseGroupKeys = Object.keys(base.actionGroups).sort();
   const baseActionKeys = Object.keys(base.actions).sort();
@@ -606,15 +613,27 @@ test("PROP-17: all supported languages maintain complete i18n schema parity and 
     }
   }
 
+  // Browser locale auto-detection cases
+  assert.equal(detectBrowserLanguage(["ko-KR", "en-US"]), "ko");
+  assert.equal(detectBrowserLanguage(["ja-JP"]), "ja");
+  assert.equal(detectBrowserLanguage(["zh_CN"]), "zh-CN");
+  assert.equal(detectBrowserLanguage(["zh-Hans-SG"]), "zh-CN");
+  assert.equal(detectBrowserLanguage(["zh-TW", "en-US"]), "en");
+  assert.equal(detectBrowserLanguage(["es-419"]), "es");
+  assert.equal(detectBrowserLanguage(["de-AT"]), "de");
+  assert.equal(detectBrowserLanguage(["fr-FR", "pt-BR"]), "en");
+  assert.equal(resolveLanguage("auto", ["ja-JP"]), "ja");
+  assert.equal(resolveLanguage("de", ["ko-KR"]), "de");
+
   for (const bad of ["", "fr", "zh", "__proto__", "toString", "constructor", null, undefined, 42]) {
     assert.equal(isValidLanguage(bad), false);
-    assert.equal(getStrings(bad), I18N[DEFAULT_LANGUAGE]);
+    assert.equal(getStrings(bad, ["fr-FR"]), I18N[FALLBACK_LANGUAGE]);
     assert.equal(normalizeSettings({ language: bad }).language, DEFAULT_LANGUAGE);
   }
 
   const popupHtml = fs.readFileSync(path.join(ROOT, "popup.html"), "utf8");
   const selectMatch = popupHtml.match(/<select[^>]*id="language"[^>]*>([\s\S]*?)<\/select>/);
   assert.ok(selectMatch, "language select not found in popup.html");
-  const optionValues = [...selectMatch[1].matchAll(/<option\s+value="([^"]+)">/g)].map((m) => m[1]);
-  assert.deepEqual(optionValues, SUPPORTED_LANGUAGES);
+  const optionValues = [...selectMatch[1].matchAll(/<option\s+value="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(optionValues, ["auto", ...SUPPORTED_LANGUAGES]);
 });
