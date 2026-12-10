@@ -10,6 +10,7 @@
 ![Version](https://img.shields.io/badge/Version-1.1.0-2d6a4f?style=flat-square)
 ![Permissions](https://img.shields.io/badge/Permissions-storage%20only-495057?style=flat-square)
 ![Languages](https://img.shields.io/badge/UI-EN%20%7C%20KO-6c757d?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-0f766e?style=flat-square)
 
 [English](README.md) | **한국어**
 
@@ -108,3 +109,7 @@ node --test tests/*.test.js
 > [!NOTE]
 > - 브라우저 내부 페이지(`chrome://`, `edge://`), 확장 프로그램 웹 스토어, 로컬 파일(`file://`)에서는 동작하지 않습니다.
 > - 드래그 도중 `iframe` 경계를 벗어나면 브라우저 이벤트 격리 정책으로 인해 제스처 추적이 중단될 수 있습니다.
+
+## 라이선스
+
+[MIT License](LICENSE)에 따라 배포됩니다.

@@ -10,6 +10,7 @@
 ![Version](https://img.shields.io/badge/Version-1.1.0-2d6a4f?style=flat-square)
 ![Permissions](https://img.shields.io/badge/Permissions-storage%20only-495057?style=flat-square)
 ![Languages](https://img.shields.io/badge/UI-EN%20%7C%20KO-6c757d?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-0f766e?style=flat-square)
 
 **English** | [한국어](README.ko.md)
 
@@ -108,3 +109,7 @@ The test suite verifies the gesture engine, popup UI, integration flows, propert
 > [!NOTE]
 > - Browser extensions cannot run on internal pages (`chrome://`, `edge://`), extension web stores, or local `file://` pages.
 > - Dragging across an `iframe` boundary may interrupt gesture tracking due to browser event isolation.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
