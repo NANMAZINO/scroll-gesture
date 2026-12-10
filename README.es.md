@@ -21,7 +21,7 @@
 ## Aspectos destacados
 
 - **Gestos con clic derecho**: Desplázate, navega por el historial y gestiona pestañas con 10 patrones personalizables.
-- **Zoom sin alterar el diseño**: Zoom fluido con `Ctrl + rueda` (del 50% al 300%) centrado en el cursor sin provocar reflow.
+- **Zoom sin alterar el diseño**: Zoom fluido con `Ctrl + rueda` (del 50% al 300%) centrado en el cursor sin alterar el diseño de la página.
 - **Guardado automático inmediato**: Cada cambio en el panel se guarda automáticamente y se aplica al instante en las pestañas abiertas.
 - **Ligero y privado**: Sin dependencias externas, solo requiere el permiso `storage` y no realiza llamadas de red.
 
@@ -48,7 +48,7 @@ Mantén pulsado el botón derecho del ratón, arrastra en la dirección deseada 
 | <kbd>↑↓</kbd> | Arriba y abajo | Recargar |
 
 > [!TIP]
-> - **Cancelar un gesto**: Cambia de dirección una tercera vez o suelta en un patrón sin asignar para cancelar sin ejecutar nada.
+> - **Cancelar un gesto**: Cambia de dirección una segunda vez (3.ª dirección) o suelta en un patrón sin asignar para cancelar sin ejecutar nada.
 > - **Menú contextual nativo**: Un clic derecho corto por debajo de la distancia mínima (`30px` por defecto) abre el menú contextual normal.
 
 ## Personalizar gestos
@@ -88,6 +88,7 @@ Ajusta el comportamiento desde la pestaña **General** del panel:
 | **Desactivar en este sitio** | Excluye el dominio actual localmente y permite quitar sitios excluidos individualmente |
 | **Distancia mínima** | Ajusta el umbral de reconocimiento entre `10` y `100px` en pasos de `5px` (`30px` por defecto) |
 | **Objetivo de desplazamiento** | Desplaza la página completa o el contenedor desplazable más cercano bajo el cursor (incluye Shadow DOM) |
+| **Zoom con Ctrl + rueda** | Activa o desactiva el zoom centrado en el cursor sin alterar el diseño |
 | **Indicadores visuales** | Activa o desactiva de forma independiente el trazo de arrastre y la insignia central |
 
 ## Privacidad y permisos
@@ -103,6 +104,8 @@ Requiere Node.js 18+ (sin paquetes externos):
 ```bash
 node --test tests/*.test.js
 ```
+
+La suite de pruebas verifica el motor de gestos, la interfaz del panel, los flujos de integración, los invariantes de propiedades y las políticas de seguridad estáticas de MV3.
 
 > [!NOTE]
 > - Las extensiones no pueden ejecutarse en páginas internas del navegador (`chrome://`, `edge://`), tiendas de extensiones ni archivos locales `file://`.

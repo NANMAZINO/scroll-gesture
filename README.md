@@ -48,7 +48,7 @@ Hold the right mouse button, drag in the desired direction, and release to run a
 | <kbd>↑↓</kbd> | Up then Down | Reload |
 
 > [!TIP]
-> - **Cancel a gesture**: Change direction a third time or release on an unassigned pattern to cancel without running an action.
+> - **Cancel a gesture**: Change direction a second time (3rd direction) or release on an unassigned pattern to cancel without running an action.
 > - **Native context menu**: A short right-click below the minimum drag distance (default `30px`) opens the normal context menu.
 
 ## Customizing Gestures
@@ -88,6 +88,7 @@ Configure behavior from the **General** tab in the popup:
 | **Disable on this site** | Exclude the current domain locally and remove excluded sites individually |
 | **Minimum drag distance** | Adjust gesture recognition threshold from `10` to `100px` in `5px` steps (default `30px`) |
 | **Scroll target** | Scroll the entire page or the nearest scrollable container under the cursor (including Shadow DOM) |
+| **Ctrl + wheel zoom** | Toggle layout-preserving cursor zoom on or off |
 | **Gesture visuals** | Toggle the drag trail and center action badge independently |
 
 ## Privacy & Permissions

@@ -4,7 +4,7 @@
 
 # Scroll Gesture
 
-**Schnelle Rechtsklick-Mausgesten und layout-erhaltender Zoom für Chromium-Browser.**
+**Schnelle Rechtsklick-Mausgesten und Zoom ohne Layout-Umbruch für Chromium-Browser.**
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-1557b0?style=flat-square)
 ![Version](https://img.shields.io/badge/Version-1.1.0-2d6a4f?style=flat-square)
@@ -21,7 +21,7 @@
 ## Highlights
 
 - **Rechtsklick-Mausgesten**: Scrollen, Navigieren und Tab-Steuerung mit 10 anpassbaren Gestenmustern.
-- **Layout-erhaltender Zoom**: Fließender `Strg + Mausrad`-Zoom (50% bis 300%) um den Cursor ohne Seiten-Reflow.
+- **Zoom ohne Layout-Umbruch**: Fließender `Strg + Mausrad`-Zoom (50% bis 300%) um den Cursor ohne Umbruch des Seitenlayouts.
 - **Sofortiges automatisches Speichern**: Jede Änderung im Popup wird automatisch gespeichert und sofort in offenen Tabs aktiv.
 - **Minimalistisch & datensparsam**: Keine externen Abhängigkeiten, nur `storage`-Berechtigung und keinerlei Netzwerkzugriffe.
 
@@ -48,7 +48,7 @@ Halte die rechte Maustaste gedrückt, ziehe in die gewünschte Richtung und lass
 | <kbd>↑↓</kbd> | Hoch → Runter | Neu laden |
 
 > [!TIP]
-> - **Geste abbrechen**: Ändere ein drittes Mal die Richtung oder lasse auf einem nicht zugewiesenen Muster los, um abzubrechen.
+> - **Geste abbrechen**: Ändere ein zweites Mal die Richtung (3. Richtung) oder lasse auf einem nicht zugewiesenen Muster los, um abzubrechen.
 > - **Normales Kontextmenü**: Ein kurzer Rechtsklick unterhalb des Mindest-Ziehabstands (Standard `30px`) öffnet das gewohnte Kontextmenü.
 
 ## Gesten anpassen
@@ -67,7 +67,7 @@ Halte die rechte Maustaste gedrückt, ziehe in die gewünschte Richtung und lass
 
 Mit **Zurücksetzen** stellst du die Standardbelegung wieder her. Alle Änderungen werden automatisch gespeichert und sofort angewendet.
 
-## Layout-erhaltender Zoom
+## Zoom ohne Layout-Umbruch
 
 Zoome um die Cursor-Position hinein oder heraus, ohne das Seitenlayout umzubrechen.
 
@@ -88,6 +88,7 @@ Konfiguriere das Verhalten im Tab **Allgemein**:
 | **Auf dieser Website deaktivieren** | Schließt die aktuelle Domain lokal aus; Ausnahmen lassen sich einzeln entfernen |
 | **Mindest-Ziehabstand** | Legt die Erkennungsschwelle von `10` bis `100px` in `5px`-Schritten fest (Standard `30px`) |
 | **Scroll-Ziel** | Scrollt die gesamte Seite oder den nächsten scrollbaren Bereich unter dem Cursor (inkl. Shadow DOM) |
+| **Strg + Mausrad-Zoom** | Schaltet den Cursor-Zoom ohne Layout-Umbruch ein oder aus |
 | **Gesten-Anzeige** | Schaltet Ziehspur und zentrales Aktions-Badge unabhängig ein oder aus |
 
 ## Datenschutz & Berechtigungen
@@ -103,6 +104,8 @@ Benötigt Node.js 18+ (keine externen Pakete erforderlich):
 ```bash
 node --test tests/*.test.js
 ```
+
+Die Testsuite prüft die Gesten-Engine, die Popup-Oberfläche, Integrationsabläufe, Eigenschafts-Invarianten sowie statische MV3-Sicherheitsrichtlinien.
 
 > [!NOTE]
 > - Browser-Erweiterungen funktionieren nicht auf internen Seiten (`chrome://`, `edge://`), in Extension-Stores oder auf lokalen `file://`-Seiten.
